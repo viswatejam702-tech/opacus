@@ -56,3 +56,12 @@ if SWIN_AVAILABLE:
         )
         dp_layer.load_from(module)
         return dp_layer
+else:
+
+    def validate(module) -> List[UnsupportedModuleError]:
+        return []
+
+    def fix(module):
+        raise ImportError(
+            "torchvision is required to fix ShiftedWindowAttention modules."
+        )
